@@ -1,14 +1,30 @@
 {
   "name": "portwhy",
-  "version": "1.0.0",
-  "description": "Trace listening Linux sockets to PIDs/Docker containers and detect Docker-bypasses-UFW exposures (CLI + --mcp + SKILL.md)",
+  "version": "1.1.0",
+  "description": "Cross-platform listening socket tracer & Docker-bypasses-UFW security auditor with DOCKER-USER firewall remediation (CLI + --mcp + SKILL.md)",
   "type": "module",
+  "main": "./src/index.mjs",
   "bin": {
     "portwhy": "./bin/portwhy.mjs"
   },
   "scripts": {
     "test": "node --test"
   },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "docker",
+    "ufw",
+    "iptables",
+    "nftables",
+    "sockets",
+    "netstat",
+    "ports",
+    "security",
+    "mcp"
+  ],
   "license": "MIT",
-  "repository": "github:lostprotocol212/portwhy"
+  "repository": "github:lostprotocol212/portwhy",
+  "homepage": "https://serversareup.com/tools/docker-ufw-port-auditor"
 }
