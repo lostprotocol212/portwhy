@@ -1,0 +1,14 @@
+{
+  "name": "portwhy",
+  "version": "1.0.0",
+  "description": "Trace listening Linux sockets to PIDs/Docker containers and detect Docker-bypasses-UFW exposures (CLI + --mcp + SKILL.md)",
+  "type": "module",
+  "bin": {
+    "portwhy": "./bin/portwhy.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "repository": "github:lostprotocol212/portwhy"
+}
