@@ -1,10 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="260" viewBox="0 0 840 260">
-  <rect width="840" height="260" rx="12" fill="#0d1117" stroke="#30363d"/>
-  <circle cx="24" cy="22" r="6" fill="#ff5f56"/><circle cx="44" cy="22" r="6" fill="#ffbd2e"/><circle cx="64" cy="22" r="6" fill="#27c93f"/>
-  <text x="86" y="27" fill="#8b949e" font-family="monospace" font-size="13">npx portwhy --audit</text>
-  <text x="24" y="64" fill="#58a6ff" font-family="monospace" font-size="14">$ npx portwhy</text>
-  <text x="24" y="90" fill="#c9d1d9" font-family="monospace" font-size="14">[CRITICAL] 0.0.0.0:5432 (docker-proxy) — Postgres exposed publicly PAST active UFW!</text>
-  <text x="24" y="116" fill="#c9d1d9" font-family="monospace" font-size="14">[HIGH]     0.0.0.0:6379 (docker-proxy) — Redis exposed via Docker PREROUTING DNAT</text>
-  <text x="24" y="142" fill="#c9d1d9" font-family="monospace" font-size="14">[PATCH]    Bind 127.0.0.1:5432:5432 + apply DOCKER-USER drop rule in /etc/ufw/after.rules</text>
-  <text x="24" y="168" fill="#3fb950" font-family="monospace" font-size="14">Export Topology JSON -> serversareup.com/tools/docker-ufw-port-auditor</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="310" viewBox="0 0 880 310" role="img" aria-label="npx portwhy compose test/fixtures/docker-compose.insecure.yml">
+  <rect width="880" height="310" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <rect width="880" height="36" rx="12" fill="#161b22"/>
+  <rect y="24" width="880" height="12" fill="#161b22"/>
+  <circle cx="22" cy="18" r="6" fill="#ff5f56"/><circle cx="42" cy="18" r="6" fill="#ffbd2e"/><circle cx="62" cy="18" r="6" fill="#27c93f"/>
+  <text x="86" y="23" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13">npx portwhy compose test/fixtures/docker-compose.insecure.yml</text>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">
+    <text x="24" y="64" fill="#7ee787">$ npx portwhy compose docker-compose.yml</text>
+    <text x="24" y="94" fill="#58a6ff">portwhy v1.2.0 — Socket -&gt; Container -&gt; UFW Exposure Auditor</text>
+    <text x="24" y="117" fill="#f85149">Security Score : 30/100 | Listeners: 3 | Public: 2 | Docker UFW Bypasses: 2</text>
+    <text x="24" y="140" fill="#c9d1d9"></text>
+    <text x="24" y="163" fill="#8b949e">PROTO  BIND                   PROCESS/SERVICE      SEV        RULE &amp; STATUS</text>
+    <text x="24" y="186" fill="#ff7b72">tcp    0.0.0.0:5432           postgres             CRITICAL   PW-DKR-002 [DOCKER BYPASSES UFW]</text>
+    <text x="24" y="209" fill="#ff7b72">tcp    0.0.0.0:6379           redis                CRITICAL   PW-DKR-002 [DOCKER BYPASSES UFW]</text>
+    <text x="24" y="232" fill="#3fb950">tcp    127.0.0.1:8080         caddy                INFO       PW-OK Loopback binding</text>
+    <text x="24" y="255" fill="#d29922">Tip: Run `portwhy --ufw-fix` or `portwhy --nft-fix` for DOCKER-USER lockdown rules.</text>
+  </g>
 </svg>

@@ -1,0 +1,28 @@
+name: 'portwhy Docker & Compose Port Exposure Audit'
+description: 'Catch Docker-bypasses-UFW port bindings statically in docker-compose.yml and emit SARIF 2.1.0 for GitHub Code Scanning'
+author: 'Servers Are Up LLC'
+inputs:
+  compose-file:
+    description: 'Path to docker-compose.yml / compose.yaml'
+    required: false
+    default: 'docker-compose.yml'
+  fail-on:
+    description: 'Failure severity threshold (critical, high, medium, none)'
+    required: false
+    default: 'none'
+  sarif-output:
+    description: 'SARIF 2.1.0 output file path'
+    required: false
+    default: 'portwhy.sarif'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - shell: bash
+      run: |
+        node "${{ github.action_path }}/bin/portwhy.mjs" compose "${{ inputs.compose-file }}" --sarif --fail-on "${{ inputs.fail-on }}" > "${{ inputs.sarif-output }}"
+branding:
+  icon: 'lock'
+  color: 'red'

@@ -1,0 +1,5 @@
+# portwhy v1.2.0
+
+Cross-OS socket tracer & Docker-bypasses-UFW auditor with static Compose YAML scanning and SARIF 2.1.0.
+- CLI: portwhy [dump] | portwhy compose <compose.yml> --sarif | --ufw-fix | --nft-fix
+- MCP: portwhy --mcp

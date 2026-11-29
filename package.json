@@ -1,12 +1,30 @@
 {
   "name": "portwhy",
-  "version": "1.1.0",
-  "description": "Cross-platform listening socket tracer & Docker-bypasses-UFW security auditor with DOCKER-USER firewall remediation (CLI + --mcp + SKILL.md)",
+  "version": "1.2.0",
+  "description": "Cross-platform socket tracer, Docker-bypasses-UFW auditor, static Compose port scanner & SARIF 2.1.0 lockdown generator",
   "type": "module",
   "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
   "bin": {
     "portwhy": "./bin/portwhy.mjs"
   },
+  "files": [
+    "bin",
+    "src",
+    "types",
+    "skills",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
   "scripts": {
     "test": "node --test"
   },
@@ -19,12 +37,14 @@
     "iptables",
     "nftables",
     "sockets",
-    "netstat",
+    "docker-compose",
     "ports",
+    "sarif",
     "security",
     "mcp"
   ],
   "license": "MIT",
   "repository": "github:lostprotocol212/portwhy",
-  "homepage": "https://serversareup.com/tools/docker-ufw-port-auditor"
+  "homepage": "https://serversareup.com/tools/docker-ufw-port-auditor",
+  "mcpName": "io.github.lostprotocol212/portwhy"
 }

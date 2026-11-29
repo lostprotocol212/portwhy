@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lostprotocol212/portwhy",
+  "title": "portwhy Socket & Docker UFW Auditor MCP",
+  "description": "Audit listening sockets, docker-compose.yml port mappings, and generate DOCKER-USER / nftables fixes.",
+  "version": "1.2.0",
+  "websiteUrl": "https://serversareup.com/tools/docker-ufw-port-auditor",
+  "repository": {
+    "url": "https://github.com/lostprotocol212/portwhy",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "portwhy",
+      "version": "1.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--mcp",
+          "description": "Run portwhy as stdio MCP server"
+        }
+      ]
+    }
+  ]
+}
